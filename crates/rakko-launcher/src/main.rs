@@ -41,6 +41,7 @@ enum Mode {
     Run,
     Hash,
     Build,
+    Verify,
 }
 
 struct Opts {
@@ -69,6 +70,10 @@ fn parse_args() -> Opts {
     match raw.front().and_then(|a| a.to_str()) {
         Some("hash") => {
             opts.mode = Mode::Hash;
+            raw.pop_front();
+        }
+        Some("verify") => {
+            opts.mode = Mode::Verify;
             raw.pop_front();
         }
         Some("build") => {
@@ -100,6 +105,16 @@ fn parse_args() -> Opts {
 fn main() -> ExitCode {
     let start = Instant::now();
     let opts = parse_args();
+    if opts.mode == Mode::Verify {
+        // Spike only: checks the origin of a manifest digest, given after `--`.
+        let digest = opts.args[0].to_string_lossy().into_owned();
+        let token = github_token();
+        let token_ms = start.elapsed().as_millis();
+        let client = reqwest::blocking::Client::builder().user_agent(USER_AGENT).build().unwrap();
+        let verdict = verify_origin(&client, token.as_deref(), &opts, &digest);
+        println!("{verdict:?} (token {token_ms} ms, verify {} ms)", start.elapsed().as_millis() - token_ms);
+        return ExitCode::SUCCESS;
+    }
     let manifest = canonical(&opts.manifest);
     let harness_dir = manifest.parent().unwrap().to_path_buf();
 
@@ -137,6 +152,9 @@ fn main() -> ExitCode {
             Err("local build forced".to_string())
         } else {
             match &opts.remote {
+                Some(remote) if remote == "github-artifacts" => {
+                    fetch_artifact(&opts, &key.hash, &cache)
+                }
                 Some(remote) => fetch_remote(remote, &opts, &key.hash, &cache, &binary),
                 None => Err("no remote configured".to_string()),
             }
@@ -145,6 +163,9 @@ fn main() -> ExitCode {
             Ok(desc) => source = desc,
             Err(reason) => {
                 eprintln!("rakko-launcher: no usable remote binary ({reason}), building locally");
+                if env::var_os("RAKKO_LAUNCHER_SPIKE_NO_BUILD").is_some() {
+                    return ExitCode::from(3);
+                }
                 let build_start = Instant::now();
                 let built = cargo_build(&manifest, &harness_dir);
                 store(&cache, &built, &format!("local build at {}", built.display()));
@@ -716,6 +737,7 @@ fn fetch_remote(
     let download_ms = start.elapsed().as_millis();
 
     let tmp = cache.with_extension(format!("dl-{}", std::process::id()));
+    fs::create_dir_all(cache.parent().unwrap()).map_err(|e| e.to_string())?;
     fs::write(&tmp, &content).map_err(|e| e.to_string())?;
     #[cfg(unix)]
     {
@@ -734,21 +756,19 @@ fn fetch_remote(
     ))
 }
 
-/// Checks that a run of the publishing workflow, on the trusted branch and
-/// started by a push, uploaded an artifact whose name carries the digest of
-/// the manifest. Only that run can create such an artifact.
-fn verify_origin(
-    client: &reqwest::blocking::Client,
-    token: Option<&str>,
-    opts: &Opts,
-    manifest_digest: &str,
-) -> Result<String, String> {
-    let repo = opts.origin_repo.as_deref().ok_or("no origin repository configured")?;
-    let branch = opts.origin_branch.as_deref().ok_or("no origin branch configured")?;
-    let workflow = opts.origin_workflow.as_deref().ok_or("no origin workflow configured")?;
-    let api = |path: String| -> Result<serde_json::Value, String> {
+fn github_api<'a>(
+    client: &'a reqwest::blocking::Client,
+    token: Option<&'a str>,
+    repo: &'a str,
+) -> impl Fn(String) -> Result<serde_json::Value, String> + 'a {
+    move |path: String| {
+        let url = if path.starts_with("https://") {
+            path.clone()
+        } else {
+            format!("https://api.github.com/repos/{repo}/{path}")
+        };
         let mut req = client
-            .get(format!("https://api.github.com/repos/{repo}/{path}"))
+            .get(url)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28");
         if let Some(t) = token {
@@ -759,8 +779,57 @@ fn verify_origin(
             return Err(format!("GitHub API {path}: HTTP {}", resp.status()));
         }
         json(resp)
-    };
+    }
+}
 
+struct Origin<'a> {
+    repo: &'a str,
+    branch: &'a str,
+    workflow: &'a str,
+}
+
+fn origin(opts: &Opts) -> Result<Origin<'_>, String> {
+    Ok(Origin {
+        repo: opts.origin_repo.as_deref().ok_or("no origin repository configured")?,
+        branch: opts.origin_branch.as_deref().ok_or("no origin branch configured")?,
+        workflow: opts.origin_workflow.as_deref().ok_or("no origin workflow configured")?,
+    })
+}
+
+/// Checks that an artifact comes from a push run of the publishing workflow
+/// on the trusted branch, at a commit that the branch contains.
+fn check_run(
+    api: &dyn Fn(String) -> Result<serde_json::Value, String>,
+    origin: &Origin<'_>,
+    artifact: &serde_json::Value,
+) -> Result<String, String> {
+    let run_id = artifact["workflow_run"]["id"].as_u64().unwrap_or(0);
+    if artifact["workflow_run"]["head_branch"].as_str() != Some(origin.branch) {
+        return Err(format!("run {run_id} is not on {}", origin.branch));
+    }
+    let run = api(format!("actions/runs/{run_id}"))?;
+    if run["event"] != "push" || run["path"].as_str() != Some(origin.workflow) {
+        return Err(format!("run {run_id} is a {} run of {}", run["event"], run["path"]));
+    }
+    let sha = run["head_sha"].as_str().unwrap_or("");
+    let compare = api(format!("compare/{}...{sha}", origin.branch))?;
+    if !matches!(compare["status"].as_str(), Some("identical" | "behind")) {
+        return Err(format!("commit {sha} of run {run_id} is not on {}", origin.branch));
+    }
+    Ok(format!("run {}", run["html_url"].as_str().unwrap_or("?")))
+}
+
+/// Checks that a run of the publishing workflow, on the trusted branch and
+/// started by a push, uploaded an artifact whose name carries the digest of
+/// the manifest. Only that run can create such an artifact.
+fn verify_origin(
+    client: &reqwest::blocking::Client,
+    token: Option<&str>,
+    opts: &Opts,
+    manifest_digest: &str,
+) -> Result<String, String> {
+    let origin = origin(opts)?;
+    let api = github_api(client, token, origin.repo);
     let name = format!("harness-sha256-{manifest_digest}");
     let listing = api(format!("actions/artifacts?name={name}&per_page=20"))?;
     let artifacts = listing["artifacts"].as_array().cloned().unwrap_or_default();
@@ -768,26 +837,89 @@ fn verify_origin(
         return Err(format!("origin check failed: no artifact {name}"));
     }
     let mut reasons = Vec::new();
-    for artifact in artifacts {
-        let run_id = artifact["workflow_run"]["id"].as_u64().unwrap_or(0);
-        if artifact["workflow_run"]["head_branch"].as_str() != Some(branch) {
-            reasons.push(format!("run {run_id} is not on {branch}"));
-            continue;
+    for artifact in &artifacts {
+        match check_run(&api, &origin, artifact) {
+            Ok(run) => return Ok(run),
+            Err(reason) => reasons.push(reason),
         }
-        let run = api(format!("actions/runs/{run_id}"))?;
-        if run["event"] != "push" || run["path"].as_str() != Some(workflow) {
-            reasons.push(format!("run {run_id} is a {} run of {}", run["event"], run["path"]));
-            continue;
-        }
-        let sha = run["head_sha"].as_str().unwrap_or("");
-        let compare = api(format!("compare/{branch}...{sha}"))?;
-        if !matches!(compare["status"].as_str(), Some("identical" | "behind")) {
-            reasons.push(format!("commit {sha} of run {run_id} is not on {branch}"));
-            continue;
-        }
-        return Ok(format!("run {}", run["html_url"].as_str().unwrap_or("?")));
     }
     Err(format!("origin check failed: {}", reasons.join("; ")))
+}
+
+/// Spike only: the binary itself is an artifact of the publishing run, so
+/// the storage and the proof of origin are one record of GitHub.
+fn fetch_artifact(opts: &Opts, hash: &str, cache: &Path) -> Result<String, String> {
+    let start = Instant::now();
+    let token = github_token();
+    let token_ms = start.elapsed().as_millis();
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .build()
+        .map_err(|e| e.to_string())?;
+    let origin = origin(opts)?;
+    let api = github_api(&client, token.as_deref(), origin.repo);
+    let name = format!("harness-bin-{hash}.gz");
+    let listing = api(format!("actions/artifacts?name={name}&per_page=20"))?;
+    let artifacts = listing["artifacts"].as_array().cloned().unwrap_or_default();
+    if artifacts.is_empty() {
+        return Err(format!("no artifact {name}"));
+    }
+    let mut reasons = Vec::new();
+    let mut chosen = None;
+    for artifact in &artifacts {
+        if artifact["expired"] == true {
+            reasons.push("expired".to_string());
+            continue;
+        }
+        match check_run(&api, &origin, artifact) {
+            Ok(run) => {
+                chosen = Some((artifact.clone(), run));
+                break;
+            }
+            Err(reason) => reasons.push(reason),
+        }
+    }
+    let (artifact, run) = chosen.ok_or_else(|| format!("origin check failed: {}", reasons.join("; ")))?;
+    let verify_ms = start.elapsed().as_millis();
+
+    let mut req = client.get(artifact["archive_download_url"].as_str().ok_or("no download url")?);
+    if let Some(t) = &token {
+        req = req.bearer_auth(t);
+    }
+    let mut resp = req.send().map_err(|e| e.to_string())?;
+    if !resp.status().is_success() {
+        return Err(format!("artifact download: HTTP {}", resp.status()));
+    }
+    let mut blob = Vec::new();
+    resp.read_to_end(&mut blob).map_err(|e| e.to_string())?;
+    let digest = format!("sha256:{}", hex(&Sha256::digest(&blob)));
+    if artifact["digest"].as_str() != Some(&digest) {
+        return Err(format!(
+            "artifact does not match its digest ({} vs {digest}, {} bytes, starts {:02x?})",
+            artifact["digest"], blob.len(), &blob[..blob.len().min(4)]
+        ));
+    }
+    let mut content = Vec::new();
+    flate2::read::GzDecoder::new(&blob[..])
+        .read_to_end(&mut content)
+        .map_err(|e| e.to_string())?;
+    let download_ms = start.elapsed().as_millis();
+    let tmp = cache.with_extension(format!("dl-{}", std::process::id()));
+    fs::create_dir_all(cache.parent().unwrap()).map_err(|e| e.to_string())?;
+    fs::write(&tmp, &content).map_err(|e| e.to_string())?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&tmp, fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    store(cache, &tmp, &format!("artifact {name}, from {run}"));
+    let _ = fs::remove_file(&tmp);
+    Ok(format!(
+        "artifact download ({} KiB; token {token_ms} ms, list+verify {} ms, download {} ms; {run})",
+        blob.len() / 1024,
+        verify_ms - token_ms,
+        download_ms - verify_ms
+    ))
 }
 
 // ---------------------------------------------------------------------------
