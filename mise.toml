@@ -18,7 +18,7 @@ cargo-binstall = "1.29.0"
 # release does not run the test files of a project that are in TypeScript. The
 # other actions take the pin whatever its release. So the pin must also be a
 # release that each of these tools supports.
-node = "26.13.1"
+node = "26.14.0"
 
 # The first toolchain is the default for builds, Clippy, and the tests. The
 # second is a nightly toolchain, which rustfmt needs for the unstable options
