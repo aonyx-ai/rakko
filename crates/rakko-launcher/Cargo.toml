@@ -1,0 +1,14 @@
+[package]
+name = "rakko-launcher"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Spike: starts a prebuilt harness binary, or builds one"
+
+[dependencies]
+flate2 = "1"
+ignore = "0.4"
+reqwest = { workspace = true, features = ["blocking"] }
+serde_json = { workspace = true }
+sha2 = "0.10"
+toml = "1"
