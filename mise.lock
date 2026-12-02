@@ -26,9 +26,9 @@ url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/asset
 provenance = "github-attestations"
 
 [[tools."cargo:cargo-semver-checks"]]
-version = "0.51.0"
+version = "0.52.0"
 backend = "cargo:cargo-semver-checks"
-specifiers = ["0.51.0"]
+specifiers = ["0.52.0"]
 
 [[tools.jq]]
 version = "1.8.2"

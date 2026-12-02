@@ -97,7 +97,7 @@ zola = "0.23.6"
 # and this file holds none. Otto runs cargo-semver-checks to compare a crate
 # with its last release. No action runs cargo-semver-checks, so the project
 # pins it, and the pin leaves it off Windows, where no job releases.
-"cargo:cargo-semver-checks" = { version = "0.51.0", os = ["linux", "macos"] }
+"cargo:cargo-semver-checks" = { version = "0.52.0", os = ["linux", "macos"] }
 
 [settings]
 # The lockfile records the version that each pin resolved to, and for a tool
