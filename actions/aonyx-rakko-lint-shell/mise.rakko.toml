@@ -3,4 +3,4 @@
 # reads the reports of ShellCheck change together. Mise reads the file only
 # with `MISE_ENV=rakko`.
 [tools]
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
