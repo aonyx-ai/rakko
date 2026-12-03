@@ -7,7 +7,7 @@
 "cargo:cargo-nextest" = "0.9.152"
 "cargo:cargo-udeps" = "0.1.61"
 "npm:markdownlint-cli" = "0.50.1"
-"npm:prettier" = "3.10.1"
+"npm:prettier" = "3.10.2"
 "npm:renovate" = "44.264.1"
 oxfmt = "0.75.0"
 oxlint = "1.96.0"
