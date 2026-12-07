@@ -10,7 +10,7 @@
 "npm:prettier" = "3.10.2"
 "npm:renovate" = "44.264.1"
 oxfmt = "0.75.0"
-oxlint = "1.96.0"
+oxlint = "1.97.0"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
 taplo = "0.10.0"
