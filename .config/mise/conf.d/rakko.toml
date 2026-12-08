@@ -22,7 +22,7 @@ version = "0.3.0"
 os = ["linux", "macos"]
 
 [tools."github:aonyx-ai/stiles"]
-version = "stiles@0.6.0"
+version = "stiles@0.9.0"
 os = ["linux", "macos/arm64"]
 
 [tools.zizmor]

@@ -187,7 +187,7 @@ impl Stiles {
     ///
     /// The lookup reads the tools that the action declares. The mise file of
     /// the crate pins stiles, so they hold its version, which is the tag of the
-    /// release, such as `stiles@0.6.0`. A pin of stiles in the project does
+    /// release, such as `stiles@0.9.0`. A pin of stiles in the project does
     /// not change the answer. A run of stiles starts in the root of the
     /// context.
     ///
