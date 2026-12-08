@@ -58,7 +58,7 @@ The action becomes the `lint-stiles` command of the harness.
 
 The action declares stiles with the GitHub backend of mise, which downloads the
 archive of a release. The declaration gives the tag of the release as its
-version, such as `stiles@0.6.0`. The rules that a project loads are built
+version, such as `stiles@0.9.0`. The rules that a project loads are built
 against one version of stiles, and another version refuses them. So a project
 builds its rules against the version that the action declares.
 

@@ -12,7 +12,7 @@ ignore = ["/site/examples/", "/tools/rakko/"]
 # together.
 [[lints]]
 git = "https://github.com/aonyx-ai/stiles-aonyx-rules"
-rev = "764333ada2cdbfe1391dc9a9389718ade61181f2"
+rev = "7f3632a054a87e180f40c93360c8cd15daaabbaf"
 
 # Rakko re-exports these crates and keeps their types in its public traits on
 # purpose, so a consumer works with them directly.
