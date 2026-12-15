@@ -35,7 +35,7 @@ aonyx-rakko-rust = { path = "bundles/aonyx-rakko-rust", version = "0.1.0" }
 aonyx-rakko-shfmt = { path = "crates/aonyx-rakko-shfmt", version = "0.1.0" }
 aonyx-rakko-taplo = { path = "crates/aonyx-rakko-taplo", version = "0.1.0" }
 aonyx-rakko-test-rust = { path = "actions/aonyx-rakko-test-rust", version = "0.1.0" }
-aonyx-rakko-worktree = { path = "crates/aonyx-rakko-worktree", version = "0.1.0" }
+aonyx-rakko-worktree = { path = "crates/aonyx-rakko-worktree", version = "0.2.0" }
 bon = "3"
 clap = "4.3.4"
 clawless = "0.8.0"

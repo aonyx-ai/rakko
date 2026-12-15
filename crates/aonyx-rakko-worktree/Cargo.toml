@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-worktree"
-version = "0.1.0"
+version = "0.2.0"
 description = "A disposable Git worktree for Rakko actions that must not change the checkout"
 edition.workspace = true
 license.workspace = true
