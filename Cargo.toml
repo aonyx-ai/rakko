@@ -52,7 +52,7 @@ quote = "1.0.35"
 rakko = { path = "crates/rakko", version = "0.2.0" }
 rakko-cli = { path = "crates/rakko-cli", version = "0.1.0" }
 rakko-macros = { path = "crates/rakko-macros", version = "0.1.0" }
-rakko-test-utils = { path = "crates/rakko-test-utils", version = "0.1.0" }
+rakko-test-utils = { path = "crates/rakko-test-utils", version = "0.2.0" }
 rakko-tool = { path = "crates/rakko-tool", version = "0.2.0" }
 reqwest = { version = "0.13.1", default-features = false, features = [
   "rustls",
