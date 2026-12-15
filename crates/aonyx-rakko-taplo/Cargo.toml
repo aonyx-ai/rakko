@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-taplo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Runs taplo for Rakko actions to lint, check, and format TOML files"
 edition.workspace = true
 license.workspace = true
