@@ -1,6 +1,5 @@
 [package]
 name = "otter-landing"
-version = "0.0.0"
 description = "The example harness on the landing page of the website of Rakko"
 edition.workspace = true
 license.workspace = true

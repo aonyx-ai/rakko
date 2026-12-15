@@ -1,6 +1,5 @@
 [package]
 name = "otter-harness"
-version = "0.0.0"
 description = "The example harness of the tutorial Get Started on the website of Rakko"
 edition.workspace = true
 license.workspace = true
