@@ -1,6 +1,5 @@
 [package]
 name = "otter-check-toml"
-version = "0.0.0"
 description = "The example action of the guide Run a Tool From an Action on the website of Rakko"
 edition.workspace = true
 license.workspace = true

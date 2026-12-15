@@ -1,6 +1,5 @@
 [package]
 name = "otter-clean-command"
-version = "0.0.0"
 description = "The example harness of the guide Add a Command on the website of Rakko"
 edition.workspace = true
 license.workspace = true
