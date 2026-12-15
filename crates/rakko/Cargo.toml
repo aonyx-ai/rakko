@@ -1,6 +1,6 @@
 [package]
 name = "rakko"
-version = "0.1.0"
+version = "0.2.0"
 description = "The traits and types of Rakko, which turns project maintenance into Rust crates"
 edition.workspace = true
 license.workspace = true
