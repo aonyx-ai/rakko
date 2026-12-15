@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-lint-typescript"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that lints TypeScript and JavaScript with oxlint"
 keywords = ["rakko-action"]
 edition.workspace = true
