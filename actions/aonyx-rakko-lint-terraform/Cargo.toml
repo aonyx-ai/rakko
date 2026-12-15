@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-lint-terraform"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that lints Terraform modules with TFLint"
 keywords = ["rakko-action"]
 edition.workspace = true
