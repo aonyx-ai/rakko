@@ -1,6 +1,6 @@
 [package]
 name = "rakko-tool"
-version = "0.1.0"
+version = "0.2.0"
 description = "Finds and runs the external tools of Rakko actions through mise"
 edition.workspace = true
 license.workspace = true
