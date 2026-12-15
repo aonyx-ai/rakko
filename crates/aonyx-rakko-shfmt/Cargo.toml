@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-shfmt"
-version = "0.1.0"
+version = "0.2.0"
 description = "Runs shfmt for Rakko actions to find, check, and format shell scripts"
 edition.workspace = true
 license.workspace = true
