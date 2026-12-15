@@ -49,7 +49,7 @@ kawauso-project = "0.3.0"
 mockito = "1"
 proc-macro2 = "1.0.91"
 quote = "1.0.35"
-rakko = { path = "crates/rakko", version = "0.1.0" }
+rakko = { path = "crates/rakko", version = "0.2.0" }
 rakko-cli = { path = "crates/rakko-cli", version = "0.1.0" }
 rakko-macros = { path = "crates/rakko-macros", version = "0.1.0" }
 rakko-test-utils = { path = "crates/rakko-test-utils", version = "0.1.0" }
