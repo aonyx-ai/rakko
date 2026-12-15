@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-format-terraform"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that formats Terraform files with terraform fmt"
 keywords = ["rakko-action"]
 edition.workspace = true
