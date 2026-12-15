@@ -17,7 +17,7 @@ aonyx-rakko-format-json = { path = "../../actions/aonyx-rakko-format-json", vers
 aonyx-rakko-format-markdown = { path = "../../actions/aonyx-rakko-format-markdown", version = "0.1.0" }
 aonyx-rakko-format-toml = { path = "../../actions/aonyx-rakko-format-toml", version = "0.1.0" }
 aonyx-rakko-format-yaml = { path = "../../actions/aonyx-rakko-format-yaml", version = "0.1.0" }
-aonyx-rakko-lint-github-actions = { path = "../../actions/aonyx-rakko-lint-github-actions", version = "0.1.0" }
+aonyx-rakko-lint-github-actions = { path = "../../actions/aonyx-rakko-lint-github-actions", version = "0.2.0" }
 aonyx-rakko-lint-markdown = { path = "../../actions/aonyx-rakko-lint-markdown", version = "0.1.0" }
 aonyx-rakko-lint-toml = { path = "../../actions/aonyx-rakko-lint-toml", version = "0.1.0" }
 aonyx-rakko-lint-yaml = { path = "../../actions/aonyx-rakko-lint-yaml", version = "0.1.0" }
