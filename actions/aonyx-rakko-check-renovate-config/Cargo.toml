@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-check-renovate-config"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that validates the Renovate configuration of a project"
 keywords = ["rakko-action"]
 edition.workspace = true
