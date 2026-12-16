@@ -7,6 +7,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog], and this project adheres to
 [Semantic Versioning].
 
+## [0.2.0] - 2026-12-16
+
+### Changed
+
+- Dropped the TypeScript 5 and Node.js 12.20 minimums ([#815])
+- Update `rakko` to 0.2.0 ([#817])
+- Update `rakko-tool` to 0.2.0 ([#818])
+
+### Removed
+
+- TypeScript and Node.js lookup failures now use `UnresolvedToolchain` ([#815])
+
 ## [0.1.0] - 2026-11-15
 
 ### Added
@@ -17,3 +29,7 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [0.1.0]: https://github.com/aonyx-ai/rakko/releases/tag/aonyx-rakko-check-typescript@0.1.0
 [#646]: https://github.com/aonyx-ai/rakko/pull/646
+[0.2.0]: https://github.com/aonyx-ai/rakko/releases/tag/aonyx-rakko-check-typescript@0.2.0
+[#815]: https://github.com/aonyx-ai/rakko/pull/815
+[#817]: https://github.com/aonyx-ai/rakko/pull/817
+[#818]: https://github.com/aonyx-ai/rakko/pull/818
