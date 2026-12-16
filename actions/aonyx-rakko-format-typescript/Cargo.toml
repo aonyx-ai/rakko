@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-format-typescript"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that formats TypeScript and JavaScript with oxfmt"
 keywords = ["rakko-action"]
 edition.workspace = true
