@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-check-crate-owners"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that checks that each crate has its required owners on crates.io"
 keywords = ["rakko-action"]
 edition.workspace = true
