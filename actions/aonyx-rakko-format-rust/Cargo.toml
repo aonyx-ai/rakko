@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-format-rust"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko action that formats Rust code with rustfmt"
 keywords = ["rakko-action"]
 edition.workspace = true
