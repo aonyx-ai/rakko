@@ -20,7 +20,7 @@ aonyx-rakko-format-yaml = { path = "../../actions/aonyx-rakko-format-yaml", vers
 aonyx-rakko-lint-github-actions = { path = "../../actions/aonyx-rakko-lint-github-actions", version = "0.2.0" }
 aonyx-rakko-lint-markdown = { path = "../../actions/aonyx-rakko-lint-markdown", version = "0.1.0" }
 aonyx-rakko-lint-toml = { path = "../../actions/aonyx-rakko-lint-toml", version = "0.1.0" }
-aonyx-rakko-lint-yaml = { path = "../../actions/aonyx-rakko-lint-yaml", version = "0.1.0" }
+aonyx-rakko-lint-yaml = { path = "../../actions/aonyx-rakko-lint-yaml", version = "0.2.0" }
 rakko = { workspace = true }
 
 [lints]
