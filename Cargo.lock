@@ -707,7 +707,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-test-rust-docs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
