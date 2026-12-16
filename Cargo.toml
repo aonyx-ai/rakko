@@ -27,7 +27,7 @@ rust-version = "1.88.0"
 [workspace.dependencies]
 aonyx-rakko-cargo = { path = "crates/aonyx-rakko-cargo", version = "0.2.0" }
 aonyx-rakko-format-rust = { path = "actions/aonyx-rakko-format-rust", version = "0.2.0" }
-aonyx-rakko-lint-rust = { path = "actions/aonyx-rakko-lint-rust", version = "0.1.0" }
+aonyx-rakko-lint-rust = { path = "actions/aonyx-rakko-lint-rust", version = "0.2.0" }
 aonyx-rakko-nextest = { path = "crates/aonyx-rakko-nextest", version = "0.2.0" }
 aonyx-rakko-node = { path = "crates/aonyx-rakko-node", version = "0.1.0" }
 aonyx-rakko-prettier = { path = "crates/aonyx-rakko-prettier", version = "0.2.0" }
