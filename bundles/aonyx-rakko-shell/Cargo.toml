@@ -11,7 +11,7 @@ rust-version.workspace = true
 keywords = ["rakko", "rakko-bundle", "automation", "shell"]
 
 [dependencies]
-aonyx-rakko-format-shell = { path = "../../actions/aonyx-rakko-format-shell", version = "0.1.0" }
+aonyx-rakko-format-shell = { path = "../../actions/aonyx-rakko-format-shell", version = "0.2.0" }
 aonyx-rakko-lint-shell = { path = "../../actions/aonyx-rakko-lint-shell", version = "0.1.0" }
 rakko = { workspace = true }
 
