@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-rust-binary"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko bundle of the actions for Rust projects of Aonyx that ship a binary"
 edition.workspace = true
 license.workspace = true
