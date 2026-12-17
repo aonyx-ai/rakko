@@ -14,7 +14,7 @@ keywords = ["rakko", "rakko-bundle", "automation"]
 aonyx-rakko-check-mise-lock = { path = "../../actions/aonyx-rakko-check-mise-lock", version = "0.2.0" }
 aonyx-rakko-check-renovate-config = { path = "../../actions/aonyx-rakko-check-renovate-config", version = "0.2.0" }
 aonyx-rakko-format-json = { path = "../../actions/aonyx-rakko-format-json", version = "0.2.0" }
-aonyx-rakko-format-markdown = { path = "../../actions/aonyx-rakko-format-markdown", version = "0.1.0" }
+aonyx-rakko-format-markdown = { path = "../../actions/aonyx-rakko-format-markdown", version = "0.2.0" }
 aonyx-rakko-format-toml = { path = "../../actions/aonyx-rakko-format-toml", version = "0.2.0" }
 aonyx-rakko-format-yaml = { path = "../../actions/aonyx-rakko-format-yaml", version = "0.1.0" }
 aonyx-rakko-lint-github-actions = { path = "../../actions/aonyx-rakko-lint-github-actions", version = "0.2.0" }
