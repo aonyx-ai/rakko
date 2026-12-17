@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-typescript"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko bundle of actions that format, lint, type check, and test TypeScript"
 edition.workspace = true
 license.workspace = true
