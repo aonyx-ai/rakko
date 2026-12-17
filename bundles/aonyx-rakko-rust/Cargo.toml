@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-rust"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko bundle of the actions that every Rust project of Aonyx runs"
 edition.workspace = true
 license.workspace = true
