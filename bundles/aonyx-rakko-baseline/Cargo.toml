@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-baseline"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko bundle of actions for the files of any project, whatever its language"
 edition.workspace = true
 license.workspace = true
