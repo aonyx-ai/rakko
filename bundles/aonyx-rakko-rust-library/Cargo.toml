@@ -1,6 +1,6 @@
 [package]
 name = "aonyx-rakko-rust-library"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Rakko bundle of the actions for Rust projects of Aonyx that publish a library"
 edition.workspace = true
 license.workspace = true
