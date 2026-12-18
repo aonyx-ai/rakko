@@ -71,9 +71,9 @@ checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37d
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools."npm:typescript"]]
-version = "7.0.2"
+version = "7.1.2"
 backend = "npm:typescript"
-specifiers = ["7.0.2"]
+specifiers = ["7.1.2"]
 
 [[tools."pipx:pre-commit"]]
 version = "4.7.0"

@@ -76,7 +76,7 @@ uv = "0.13.17"
 python = "3.14.8"
 # TypeScript is a toolchain of this repository, like node. `check-typescript`
 # reads this pin, and it requires no range of it.
-"npm:typescript" = "7.0.2"
+"npm:typescript" = "7.1.2"
 # Terraform is a toolchain of this repository, like node, because the
 # configuration of a project runs on it. `format-terraform` reads this pin,
 # and it requires no range of it. Nothing here holds Terraform files, so the
