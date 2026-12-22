@@ -3,4 +3,4 @@
 # reads the reports of oxlint change together. Mise reads the file only with
 # `MISE_ENV=rakko`.
 [tools]
-oxlint = "1.98.0"
+oxlint = "1.99.0"
