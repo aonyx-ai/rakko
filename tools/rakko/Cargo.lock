@@ -60,7 +60,7 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
 name = "aonyx-rakko-baseline"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-check-mise-lock",
  "aonyx-rakko-check-renovate-config",
@@ -77,7 +77,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-build-internal-docs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "rakko",
@@ -87,7 +87,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-cargo"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -103,7 +103,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-crate-owners"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -120,7 +120,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-dependencies"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -135,7 +135,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-latest-deps"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "aonyx-rakko-nextest",
@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-minimal-deps"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "aonyx-rakko-nextest",
@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-mise-lock"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-worktree",
  "bon",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-msrv"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "rakko",
@@ -186,7 +186,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-renovate-config"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-typescript"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -214,7 +214,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-check-unused-deps"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-json"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "aonyx-rakko-prettier",
@@ -240,7 +240,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-markdown"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "aonyx-rakko-prettier",
@@ -252,7 +252,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-rust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -264,7 +264,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-shell"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-shfmt",
  "getset",
@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-terraform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -286,7 +286,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-toml"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-taplo",
  "getset",
@@ -297,7 +297,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-typescript"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -310,7 +310,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-format-yaml"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "aonyx-rakko-prettier",
@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-github-actions"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-markdown"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -352,7 +352,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-rust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "rakko",
@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-shell"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-shfmt",
  "bon",
@@ -376,7 +376,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-stiles"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -389,7 +389,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-terraform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -402,7 +402,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-toml"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-taplo",
  "rakko",
@@ -412,7 +412,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-typescript"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-lint-yaml"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -438,7 +438,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-nextest"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -462,14 +462,14 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-pre-commit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rakko",
 ]
 
 [[package]]
 name = "aonyx-rakko-prettier"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -498,7 +498,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-rust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-build-internal-docs",
  "aonyx-rakko-check-crate-owners",
@@ -514,7 +514,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-rust-library"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-check-minimal-deps",
  "aonyx-rakko-check-msrv",
@@ -525,7 +525,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-set-msrv"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "getset",
  "rakko",
@@ -539,7 +539,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-shell"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-format-shell",
  "aonyx-rakko-lint-shell",
@@ -548,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-shfmt"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-taplo"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "getset",
@@ -571,7 +571,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-terraform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-format-terraform",
  "aonyx-rakko-lint-terraform",
@@ -580,7 +580,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-test-rust"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "aonyx-rakko-nextest",
@@ -591,7 +591,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-test-rust-docs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-cargo",
  "bon",
@@ -603,7 +603,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-test-typescript"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-node",
  "bon",
@@ -616,7 +616,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-typescript"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aonyx-rakko-check-typescript",
  "aonyx-rakko-format-typescript",
@@ -627,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "aonyx-rakko-worktree"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "getset",
  "kawauso-process",
@@ -1019,7 +1019,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1429,7 +1429,7 @@ dependencies = [
  "simd_cesu8",
  "thiserror",
  "walkdir",
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -1528,9 +1528,9 @@ dependencies = [
 
 [[package]]
 name = "libc"
-version = "0.2.189"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libredox"
@@ -1573,9 +1573,9 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "mio"
-version = "1.2.2"
+version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30d65c71f1ce40ab09135ce117d742b9f8a19ff91a41a8b57ed50bc2de59c427"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "wasi",
@@ -1706,7 +1706,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1726,7 +1726,7 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rakko"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "dunce",
@@ -1738,7 +1738,7 @@ dependencies = [
 
 [[package]]
 name = "rakko-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "clap",
@@ -1766,7 +1766,7 @@ dependencies = [
 
 [[package]]
 name = "rakko-tool"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bon",
  "dunce",
@@ -1891,7 +1891,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1948,7 +1948,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2209,7 +2209,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2250,9 +2250,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.2"
+version = "1.55.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
 dependencies = [
  "bytes",
  "libc",
@@ -2261,7 +2261,7 @@ dependencies = [
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "windows-sys 0.61.2",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -2599,7 +2599,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2607,6 +2607,12 @@ name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+
+[[package]]
+name = "windows-link"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
 
 [[package]]
 name = "windows-sys"
@@ -2623,7 +2629,7 @@ version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
