@@ -26,5 +26,5 @@ version = "stiles@0.9.0"
 os = ["linux", "macos/arm64"]
 
 [tools.zizmor]
-version = "1.33.1"
+version = "1.34.0"
 os = ["linux", "macos", "windows/x64"]
